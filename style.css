@@ -1,0 +1,293 @@
+/* RESET & GLOBAL*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f0f7f2;
+    background:#fff;
+    color: #333;
+}
+
+/*NAVBAR*/
+.navbar {
+    background-color: #198754; /* hijau eco */
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.navbar h1 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    text-decoration: underline;
+    opacity: 0.9;
+}
+
+/* ===============================
+   SECTION
+================================ */
+.section {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.section h2 {
+    color: #198754;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease;
+}
+
+.section p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+    animation: slideUp 1s ease;
+}
+
+/* ===============================
+   CARD (Tentang, Layanan, Dashboard)
+================================ */
+.card-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #fff;
+    width: 260px;
+    padding: 25px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    animation: fadeIn 1s ease;
+}
+
+.card h3 {
+    color: #198754;
+    margin-bottom: 10px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Dashboard special card */
+.card.stat {
+    border-left: 5px solid #198754;
+    text-align: left;
+}
+
+.card.stat p {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ===============================
+   LOGIN PAGE
+================================ */
+.login-page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(FOTO\ SAMPAH.jpg);
+}
+
+.login-box {
+    background:#fff;
+    width: 350px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #198754;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #198754;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: #198754;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background-color: #157347;
+}
+
+/* ===============================
+   BUTTON & LINK
+================================ */
+button, .btn {
+    background-color: #198754;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #157347;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+    background-color: #212529;
+    color: white;
+    text-align: center;
+    padding: 15px 30px;
+}
+
+/* ===============================
+   ANIMASI CSS
+================================ */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   TABEL (Dashboard / Riwayat)
+================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: #198754;
+    color: white;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+.navbar {
+  background-color: #198754;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 30px;
+}
+
+.logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 150px;
+  top: 30px;
+  right: 0;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 10px 15px;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+}
