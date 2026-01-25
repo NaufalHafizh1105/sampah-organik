@@ -1,48 +1,165 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Beranda - Bank Sampah Organik</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <title>Bank Sampah Organik</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="Navbar.css">
+    <link rel="stylesheet" href="Beranda.css">
+    
+    <script>
+    function updateNavbar() {
+        const isLogin = localStorage.getItem("isLogin");
+
+        const btnLogin = document.getElementById("btnLogin");
+        const btnLogout = document.getElementById("btnLogout");
+
+        if (!btnLogin || !btnLogout) return;
+
+        if (isLogin === "true") {
+            btnLogin.style.display = "none";
+            btnLogout.style.display = "inline-block";
+        } else {
+            btnLogin.style.display = "inline-block";
+            btnLogout.style.display = "none";
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("loginUser");
+        window.location.href = "Login.html";
+    }
+
+    // Saat halaman dibuka / back
+    window.addEventListener("load", updateNavbar);
+    window.addEventListener("pageshow", updateNavbar);
+    </script>
+    </head>
 <body>
 
-<div class="navbar fixed-top">
-    <h1>Bank Sampah Organik</h1>
-    <div class="nav-menu">
-        <a href="Beranda.html">Beranda</a>
-        <a href="Dashboard.html">Dashboard</a>
-        <a href="Tentang.html">Tentang Kami</a>
-        <a href="Layanan.html">Layanan</a>
-        <a href="Login.html" class="btn-login">Login</a>
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="LOGO RANANDRA.png" alt="Logo">
+      RANANDRA ORGANIC BANK
     </div>
-</div>
 
-<section class="section">
-    <h2>Selamat Datang</h2>
-    <p>
-        Web Bank Sampah Organik membantu mengelola sampah organik
-        menjadi tabungan bernilai ekonomi dan ramah lingkungan.
-    </p>
+    <nav class="nav-menu">
+      <a href="Beranda.html">Beranda</a>
+      <a href="Tentang Kami.html">Tentang Kami</a>
+      <a href="Layanan.html">Layanan</a>
+      <a href="Dashboard.html">Dashboard</a>
 
-    <div class="card-container">
-        <div class="card">
-            <h3>Setor Sampah</h3>
-            <p>Catat setoran sampah organik dengan mudah.</p>
+      <a href="Login.html" id="btnLogin" class="btn-login">Login</a>
+      <a href="Login.html" id="btnLogout" class="btn-login" style="display:none" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Kelola Sampah Organik<br>Menjadi Lebih Bernilai</h1>
+            <p>
+                Sampah organik dapat diolah menjadi kompos ramah lingkungan
+                yang bermanfaat bagi pertanian dan kelestarian alam.
+            </p>
+            <a href="#" class="btn-primary">Mulai Sekarang</a>
         </div>
-        <div class="card">
-            <h3>Tabungan</h3>
-            <p>Sampah ditukar menjadi saldo tabungan.</p>
-        </div>
-        <div class="card">
-            <h3>Lingkungan</h3>
-            <p>Dukung bumi yang lebih bersih dan sehat.</p>
+        <div class="hero-image">
+            <i class="fa-solid fa-seedling"></i>
         </div>
     </div>
 </section>
 
-<footer>
-    <p>© 2026 Bank Sampah Organik</p>
+<!-- FEATURES -->
+<section class="features">
+    <div class="container">
+        <h2>Keunggulan Pengelolaan Sampah Organik</h2>
+
+        <div class="feature-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-recycle"></i>
+                <h4>Ramah Lingkungan</h4>
+                <p>Mengurangi limbah rumah tangga dan menjaga keseimbangan alam.</p>
+            </div>
+
+            <div class="feature-item">
+                <i class="fa-solid fa-seedling"></i>
+                <h4>Menjadi Kompos</h4>
+                <p>Diolah menjadi pupuk organik yang bernilai guna tinggi.</p>
+            </div>
+
+            <div class="feature-item">
+                <i class="fa-solid fa-tree"></i>
+                <h4>Mendukung Pertanian</h4>
+                <p>Meningkatkan kesuburan tanah secara alami.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TENTANG SINGKAT -->
+<section class="about">
+    <div class="container">
+        <h2>Tentang Bank Sampah Organik</h2>
+        <p>
+            Bank Sampah Organik adalah lembaga pengelolaan sampah berbasis masyarakat
+            yang berfokus pada pengumpulan, pengolahan, dan pemanfaatan sampah organik
+            menjadi kompos serta produk bernilai guna.
+        </p>
+        <br>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Bersama Kita Jaga Bumi</h2>
+    <p>Mulai pilah sampah dari rumah dan jadilah bagian dari perubahan.</p>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- LOGO -->
+        <div class="footer-brand">
+            <img src="LOGO RANANDRA.png" alt="Ranandra Logo">
+            <h3>RANANDRA ORGANIC BANK</h3>
+            <p>Bank sampah organik berbasis lingkungan untuk masa depan hijau dan berkelanjutan.</p>
+        </div>
+
+        <!-- HUBUNGI KAMI -->
+        <div class="footer-section">
+            <h4>Hubungi Kami</h4>
+            <ul>
+                <li>📍 Jl. Soekarno Hatta No.255, Kota Bandung</li>
+                <li>📞 +62 812-3456-7890</li>
+                <li>✉️ ranandra@gmail.com</li>
+            </ul>
+        </div>
+
+        <!-- KONTAK KAMI -->
+        <div class="footer-section">
+            <h4>Kontak Kami</h4>
+            <ul>
+                <li><a href="Beranda.html">Beranda</a></li>
+                <li><a href="Tentang Kami.html">Tentang Kami</a></li>
+                <li><a href="Layanan.html">Layanan</a></li>
+                <li><a href="Dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Ranandra Organic Bank. All rights reserved.
+    </div>
 </footer>
 
 </body>

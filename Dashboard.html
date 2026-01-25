@@ -1,87 +1,160 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Bank Sampah Organik</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard Bank Sampah</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="Navbar.css">
+        <link rel="stylesheet" href="Dashboard.css">
+
+    <script src="Dashboard.js"></script>
+
+    <script>
+        function logout() {
+        // HAPUS SEMUA SESSION
+        localStorage.clear();
+        sessionStorage.clear();
+
+        // MATIKAN CACHE HALAMAN
+        window.location.replace("Login.html");
+        }
+
+        function protectDashboard() {
+        if (localStorage.getItem("isLogin") !== "true") {
+            window.location.replace("Login.html");
+            }
+        }
+
+        // Saat load normal
+        protectDashboard();
+
+        // Saat tekan BACK / halaman dari cache
+        window.addEventListener("pageshow", protectDashboard);
+        window.addEventListener("pageshow", updateNavbar);
+
+        function updateNavbar() {
+        const isLogin = localStorage.getItem("isLogin");
+
+        const btnLogin = document.getElementById("btnLogin");
+        const btnLogout = document.getElementById("btnLogout");
+
+        if (!btnLogin || !btnLogout) return;
+
+        if (isLogin === "true") {
+        btnLogin.style.display = "none";
+        btnLogout.style.display = "inline-block";
+        } else {
+        btnLogin.style.display = "inline-block";
+        btnLogout.style.display = "none";
+        }
+        }
+
+        function logout() {
+            localStorage.removeItem("isLogin");
+            localStorage.removeItem("loginUser");
+            window.location.href = "Login.html";
+        }
+
+        // Saat halaman dibuka / back
+        window.addEventListener("load", updateNavbar);
+        window.addEventListener("pageshow", updateNavbar);
+        </script> 
+    </head>
 <body>
 
 <!-- NAVBAR -->
-<div class="navbar fixed-top">
-    <h1>Bank Sampah Organik</h1>
-    <div class="nav-menu">
-        <a href="Beranda.html">Beranda</a>
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="LOGO RANANDRA.png" alt="Logo">
+      RANANDRA ORGANIC BANK
+    </div>
+
+    <nav class="nav-menu">
+      <a href="Beranda.html">Beranda</a>
+      <a href="Tentang Kami.html">Tentang Kami</a>
+      <a href="Layanan.html">Layanan</a>
+      <a href="Dashboard.html">Dashboard</a>
+      <a href="Login.html" id="btnLogin" class="btn-login">Login</a>
+      <a href="Login.html" id="btnLogout" class="btn-login" style="display:none" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+</header>
+
+    <div class="d-flex">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4 class="text-center mb-4">Bank Sampah</h4>
         <a href="Dashboard.html">Dashboard</a>
-        <a href="Tentang.html">Tentang Kami</a>
-        <a href="Layanan.html">Layanan</a>
-        <a href="Login.html">Logout</a>
+        <a href="Dashboard.css">Transaksi</a>
+        <a href="Dashboard.css">Data Sampah</a>
+        <a href="Dashboard.css">Laporan</a>
+        <a href="Login.html" id="btnLogin" class="btn-login">Login</a>
+        <a href="Login.html" id="btnLogout" class="btn-login" style="display:none" onclick="logout()">Logout</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content w-100">
+
+        <!-- Header -->
+        <div class="header mb-4">
+            <h3>Dashboard</h3>
+            <p>Kelola Sampah & Pendapatan</p>
+        </div>
+
+        <div class="container-fluid">
+
+            <div class="row">
+                <!-- Form Input -->
+                <div class="col-md-4">
+                    <div class="card p-3 shadow mb-4">
+                        <h5 class="mb-3">Input Sampah</h5>
+
+                        <label>Jenis Sampah</label>
+                        <select id="jenis" class="form-select mb-2" onchange="setHarga()">
+                            <option value="">-- Pilih --</option>
+                            <option value="3000">Plastik</option>
+                            <option value="2500">Kertas</option>
+                            <option value="4000">Logam</option>
+                            <option value="1500">Kaca</option>
+                            <option value="2000">Organik</option>
+                        </select>
+
+                        <label>Harga per Kg</label>
+                        <input type="number" id="harga" class="form-control mb-2" readonly>
+
+                        <label>Berat (Kg)</label>
+                        <input type="number" id="berat" class="form-control mb-2" oninput="hitungTotal()">
+
+                        <label>Total (Rp)</label>
+                        <input type="number" id="total" class="form-control mb-3" readonly>
+
+                        <button class="btn btn-success w-100" onclick="simpanData()">Simpan</button>
+                    </div>
+                </div>
+
+            <!-- Tabel -->
+            <div class="card p-3 shadow">
+                <h5>Riwayat Transaksi</h5>
+                <table class="table table-bordered table-striped mt-3">
+                    <thead class="table-success">
+                        <tr>
+                            <th>No</th>
+                            <th>Jenis Sampah</th>
+                            <th>Harga/Kg</th>
+                            <th>Berat (Kg)</th>
+                            <th>Total (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelData"></tbody>
+                </table>
+            </div>
+
+        </div>
     </div>
 </div>
-
-<!-- DASHBOARD CONTENT -->
-<section class="section">
-    <h2 class="dashboard-title">Dashboard Nasabah</h2>
-    <p>Ringkasan aktivitas dan tabungan sampah organik Anda</p>
-
-    <div class="card-container">
-        <div class="card stat">
-            <h3>Total Setoran</h3>
-            <p>25 Kg</p>
-        </div>
-
-        <div class="card stat">
-            <h3>Saldo Tabungan</h3>
-            <p>Rp 125.000</p>
-        </div>
-
-        <div class="card stat">
-            <h3>Status Akun</h3>
-            <p>Aktif</p>
-        </div>
-    </div>
-</section>
-
-<!-- RIWAYAT (OPSIONAL) -->
-<section class="section" style="padding-top: 0;">
-    <h2>Riwayat Setoran</h2>
-
-    <div class="card-container">
-        <div class="card" style="width: 90%; text-align: left;">
-            <table style="width:100%; border-collapse: collapse;">
-                <tr style="background:#198754; color:white;">
-                    <th style="padding:10px;">Tanggal</th>
-                    <th>Jenis Sampah</th>
-                    <th>Berat</th>
-                    <th>Saldo</th>
-                </tr>
-                <tr>
-                    <td style="padding:10px;">01-01-2026</td>
-                    <td>Sisa Makanan</td>
-                    <td>5 Kg</td>
-                    <td>Rp 25.000</td>
-                </tr>
-                <tr style="background:#f1f5f9;">
-                    <td style="padding:10px;">05-01-2026</td>
-                    <td>Daun Kering</td>
-                    <td>10 Kg</td>
-                    <td>Rp 50.000</td>
-                </tr>
-                <tr>
-                    <td style="padding:10px;">10-01-2026</td>
-                    <td>Sayuran Busuk</td>
-                    <td>10 Kg</td>
-                    <td>Rp 50.000</td>
-                </tr>
-            </table>
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    © 2026 Bank Sampah Organik
-</footer>
 
 </body>
 </html>

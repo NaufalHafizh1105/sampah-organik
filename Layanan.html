@@ -2,70 +2,148 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Layanan - Bank Sampah Organik</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Layanan | Bank Sampah Organik</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="Navbar.css">
+    <link rel="stylesheet" href="Layanan.css">
+
+    <script>
+    function updateNavbar() {
+        const isLogin = localStorage.getItem("isLogin");
+
+        const btnLogin = document.getElementById("btnLogin");
+        const btnLogout = document.getElementById("btnLogout");
+
+        if (!btnLogin || !btnLogout) return;
+
+        if (isLogin === "true") {
+            btnLogin.style.display = "none";
+            btnLogout.style.display = "inline-block";
+        } else {
+            btnLogin.style.display = "inline-block";
+            btnLogout.style.display = "none";
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("loginUser");
+        window.location.href = "Login.html";
+    }
+
+    // Saat halaman dibuka / back
+        window.addEventListener("load", updateNavbar);
+        window.addEventListener("pageshow", updateNavbar);
+    </script>
 </head>
-<body>
+<body> 
 
-<!-- Navbar -->
-<div class="navbar">
-    <h1>Bank Sampah Organik</h1>
-    <div class="nav-menu">
-        <a href="Beranda.html">Beranda</a>
-        <a href="Dashboard.html">Dashboard</a>
-        <a href="Tentang.html">Tentang Kami</a>
-        <a href="Layanan.html">Layanan</a>
-        <a href="Login.html" class="btn-login">Login</a>
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="LOGO RANANDRA.png" alt="Logo">
+      RANANDRA ORGANIC BANK
     </div>
-</div>
 
-<!-- Section Layanan -->
-<section class="section">
-    <h2>Layanan Kami</h2>
-    <p>
-        Bank Sampah Organik menyediakan berbagai layanan untuk mendukung
-        pengelolaan sampah yang ramah lingkungan dan bernilai ekonomi.
-    </p>
+    <nav class="nav-menu">
+      <a href="Beranda.html">Beranda</a>
+      <a href="Tentang Kami.html">Tentang Kami</a>
+      <a href="Layanan.html">Layanan</a>
+      <a href="Dashboard.html">Dashboard</a>
 
-    <div class="card-container">
-        <div class="card">
-            <h3>Setor Sampah Organik</h3>
-            <p>
-                Nasabah dapat menyetorkan sampah organik seperti sisa makanan
-                dan daun kering untuk dicatat sebagai tabungan.
-            </p>
-        </div>
+      <a href="Login.html" id="btnLogin" class="btn-login">Login</a>
+      <a href="Login.html" id="btnLogout" class="btn-login" style="display:none" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+</header>
 
-        <div class="card">
-            <h3>Tabungan Sampah</h3>
-            <p>
-                Setiap setoran dikonversi menjadi saldo tabungan
-                yang dapat ditarik atau ditukar.
-            </p>
-        </div>
+<section class="services">
+    <div class="container">
+        <h1 class="title">Layanan Bank Sampah Organik</h1>
+        <p class="subtitle">
+            Kami menyediakan berbagai layanan pengelolaan sampah organik
+            yang ramah lingkungan dan bernilai ekonomi bagi masyarakat.
+        </p>
+<br><br><br>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>🌿 Setor Sampah Organik</h3>
+                <p>
+                    Layanan penyetoran sampah organik seperti sisa makanan,
+                    kulit buah, dan daun kering. Sampah ditimbang dan dicatat
+                    sebagai saldo tabungan nasabah.
+                </p>
+            </div>
 
-        <div class="card">
-            <h3>Pengolahan Kompos</h3>
-            <p>
-                Sampah organik diolah menjadi pupuk kompos
-                yang ramah lingkungan.
-            </p>
-        </div>
+            <div class="service-card">
+                <h3>♻️ Pengolahan Kompos</h3>
+                <p>
+                    Sampah organik diolah menjadi pupuk kompos berkualitas
+                    tinggi menggunakan metode alami dan ramah lingkungan.
+                </p>
+            </div>
 
-        <div class="card">
-            <h3>Edukasi Lingkungan</h3>
-            <p>
-                Penyuluhan dan edukasi kepada masyarakat tentang
-                pentingnya pengelolaan sampah.
-            </p>
+            <div class="service-card">
+                <h3>🚛 Penjemputan Sampah</h3>
+                <p>
+                    Kami menyediakan layanan penjemputan sampah organik ke
+                    rumah, sekolah, dan instansi sesuai jadwal yang disepakati.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>📚 Edukasi Lingkungan</h3>
+                <p>
+                    Program edukasi dan pelatihan pengelolaan sampah organik
+                    untuk masyarakat, sekolah, dan komunitas lingkungan.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>💰 Tabungan Sampah</h3>
+                <p>
+                    Setiap penyetoran sampah akan dicatat dalam tabungan.
+                    Saldo dapat ditukar dengan uang, kompos, atau produk ramah lingkungan.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>🤝 Kemitraan Lingkungan</h3>
+                <p>
+                    Kerja sama dengan sekolah, UMKM, perumahan, dan instansi
+                    untuk menciptakan sistem pengelolaan sampah berkelanjutan.
+                </p>
+            </div>
         </div>
     </div>
 </section>
+<br><br><br>
 
-<!-- Footer -->
-<footer>
-    <p>© 2026 Bank Sampah Organik</p>
-</footer>
+<section class="about">
+    <div class="container">
+        <h2>Layanan Kami</h2>
+            <div class="card">
+                <img src="Bank sampah organik.png" width="400px" height="250px">
+                    <h3>Setor Sampah Organik</h3>
+                    <p>Masyarakat dapat menyetorkan sampah organik untuk dikelola secara ramah lingkungan.</p><br><br>
+                <img src="Produksi Kompos.png" width="400px" height="250px">
+                    <h3>Produksi Kompos</h3>
+                    <p>Sampah organik diolah menjadi pupuk kompos berkualitas tinggi.</p><br><br>
+                <img src="Bank Sampah.png" width="400px" height="250px">
+                    <h3>Edukasi Lingkungan</h3>
+                    <p>Pelatihan dan edukasi pengelolaan sampah untuk masyarakat dan sekolah.</p><br><br>
+            </div>
+        </div>
+</section>
+
+<section class="services">
+<footer class="footer">
+    <p>© 2026 Bank Sampah Organik | Semua Hak Dilindungi</p>
+    </footer>
 
 </body>
 </html>

@@ -2,39 +2,64 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Bank Sampah Organik</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Halaman Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="Login.css">
+
 </head>
 <body>
-<!-- NAVBAR -->
-<div class="navbar">
-    <div class="logo">Bank Sampah Organik</div>   
-    <h1>Bank Sampah Organik</h1>
-    <div class="nav-menu">
-        <a href="Beranda.html">Beranda</a>
-        <a href="Dashboard.html">Dashboard</a>
-        <a href="Tentang.html">Tentang Kami</a>
-        <a href="Layanan.html">Layanan</a>
-        <a href="Login.html">Login</a>
-    </div>
-</div>
 
-<!-- LOGIN TENGAH -->
-<div class="login-page">
-    <div class="login-box">
-        <div class="spinner-border">
-        <h2>Login</h2>
-        <input type="text" class="form-control" id="Email" placeholder="Enter email" name="email">
-        <input type="password" class=form-control id="Password" placeholder="Enter password" name="pswd">
-        <button id="btnLogin">Login</button>
+<div class="login-card">
+    <h2>Silahkan Login</h2>
+
+    <form action="Dashboard.html">
+        <div class="form-group">
+            <div class="icon-box">
+                <i class="fa fa-envelope"></i>
+            </div>
+            <input type="email" id="email" class="form-control" placeholder="Email">
         </div>
-    </div>
-</div>
 
-<!-- FOOTER -->
-<footer>
-    © 2026 Bank Sampah Organik
-</footer>
-<script src="Script.js"></script>
-</body>
+        <div class="form-group">
+            <div class="icon-box">
+                <i class="fa fa-lock"></i>
+            </div>
+            <input type="password" id="password" class="form-control" placeholder="Password">
+        </div>
+
+        <button class="btn-login" type="button" class="btn btn-success w-100" onclick="login()">Login</button>
+
+        <p class="text-danger mt-3 text-center" id="error"></p>
+
+        <div class="links">
+            <a href="Registrasi.html" class="active">Registrasi</a>
+            <a href="Registrasi.html">Lupa Password?</a>
+        </div>
+
+        <div class="divider">
+            atau menggunakan akun media sosial Anda
+        </div>
+
+        <div class="social-login">
+            <button type="button" class="social-btn facebook">
+                <i class="fab fa-facebook-f">Facebook</i> 
+            </button>
+            
+            <button type="button" class="social-btn google">
+                <i class="fab fa-google">Google</i> 
+        </div>
+        </div>
+        <div id="loginMsg" style="display:none"></div>
+    </form>
+    </div>
+
+    <button class="btn-top-left" onclick="window.location.href='Beranda.html'">
+        Menu
+    </button>
+
+    <script src="Login.js" ></script>
+
+    </body>
 </html>

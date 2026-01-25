@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tentang Kami | Bank Sampah Organik</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="Navbar.css">
+    <link rel="stylesheet" href="Tentang Kami.css">
+
+    <script>
+function updateNavbar() {
+    const isLogin = localStorage.getItem("isLogin");
+
+    const btnLogin = document.getElementById("btnLogin");
+    const btnLogout = document.getElementById("btnLogout");
+
+    if (!btnLogin || !btnLogout) return;
+
+    if (isLogin === "true") {
+        btnLogin.style.display = "none";
+        btnLogout.style.display = "inline-block";
+    } else {
+        btnLogin.style.display = "inline-block";
+        btnLogout.style.display = "none";
+    }
+    }
+
+function logout() {
+    localStorage.removeItem("isLogin");
+    localStorage.removeItem("loginUser");
+    window.location.href = "Login.html";
+    }
+
+    // Saat halaman dibuka / back
+    window.addEventListener("load", updateNavbar);
+    window.addEventListener("pageshow", updateNavbar);
+    </script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="LOGO RANANDRA.png" alt="Logo">
+      RANANDRA ORGANIC BANK
+    </div>
+
+    <nav class="nav-menu">
+      <a href="Beranda.html">Beranda</a>
+      <a href="Tentang Kami.html">Tentang Kami</a>
+      <a href="Layanan.html">Layanan</a>
+      <a href="Dashboard.html">Dashboard</a>
+
+      <a href="Login.html" id="btnLogin" class="btn-login">Login</a>
+      <a href="Login.html" id="btnLogout" class="btn-login" style="display:none" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ABOUT SECTION -->
+<section class="about-page">
+    <div class="about-container">
+
+        <!-- HEADER -->
+        <div class="about-header">
+            <div class="about-text">
+                <span class="about-badge">Tentang Kami</span>
+                <h1>RANANDRA ORGANIC BANK</h1>
+                <p>
+                    Ranandra Organic Bank hadir sebagai solusi pengelolaan sampah
+                    berbasis lingkungan yang berkelanjutan, berfokus pada
+                    pemberdayaan masyarakat dan pelestarian alam.
+                </p>
+            </div>
+
+            <div class="about-logo">
+                <img src="LOGO RANANDRA.png" alt="Logo Ranandra">
+            </div>
+        </div>
+
+        <!-- CERITA -->
+        <div class="about-section">
+            <h2>Latar Belakang Ranandra</h2>
+            <p>
+                Ranandra Organic Bank dibangun atas kepedulian terhadap meningkatnya
+                permasalahan sampah, khususnya sampah organik yang belum dikelola
+                secara optimal. Kami percaya bahwa sampah bukan sekadar limbah,
+                melainkan sumber daya yang memiliki nilai ekonomi dan manfaat
+                ekologis jika dikelola dengan tepat.
+            </p>
+            <p>
+                Melalui konsep bank sampah organik, Ranandra mengajak masyarakat
+                untuk memilah, mengolah, dan memanfaatkan sampah secara bijak,
+                sehingga tercipta lingkungan yang lebih bersih, sehat, dan
+                berkelanjutan.
+            </p>
+        </div>
+
+        <!-- VISI MISI -->
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Visi Kami</h3>
+                <p>
+                    Menjadi bank sampah organik terpercaya yang berperan aktif
+                    dalam menciptakan lingkungan hijau dan ekonomi sirkular
+                    berbasis masyarakat.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Misi Kami</h3>
+                <ul>
+                    <li>Mengedukasi masyarakat tentang pengelolaan sampah organik</li>
+                    <li>Mendorong kebiasaan memilah sampah sejak dini</li>
+                    <li>Meningkatkan nilai ekonomi dari sampah organik</li>
+                    <li>Mendukung lingkungan yang bersih dan berkelanjutan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NILAI -->
+        <div class="about-values">
+            <h2>Nilai-Nilai Ranandra</h2>
+            <div class="values-grid">
+                <div class="value-box">🌿 Peduli Lingkungan</div>
+                <div class="value-box">🤝 Kolaborasi</div>
+                <div class="value-box">♻️ Keberlanjutan</div>
+                <div class="value-box">📈 Pemberdayaan Ekonomi</div>
+            </div>
+        </div>
+        
+        <div class="about-block">
+            <h2>Siapa di Balik RANANDRA</h2>
+            <p>
+                RANANDRA dibangun oleh lima pendiri yang saling melengkapi dan bergerak sebagai satu kesatuan:
+            </p>
+
+            <div class="founders">
+                <div class="founder-card">Rafie</div>
+                <div class="founder-card">Naufal</div>
+                <div class="founder-card">Akbar</div>
+                <div class="founder-card">Dhika</div>
+                <div class="founder-card">Rozak</div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+
+<section class="services">
+    <footer class="footer">
+    <p>© 2026 Bank Sampah Organik | Semua Hak Dilindungi</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+.dashboard-page {
+    background-image: url(Uang\ dan\ Sampah.png);
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.dashboard-card h4 {
+    color: #ffffff;
+}
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 20px;
+    color: #000;
+}
+
+.sidebar a {
+    display: block;
+    color: #000;
+    text-decoration: none;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.content {
+    padding: 20px;
+}

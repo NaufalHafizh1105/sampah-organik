@@ -1,0 +1,208 @@
+body {
+    background: #f4fff7;
+    color: #101010;
+}
+    
+/* HERO */
+.hero {
+    background-image: url(Bank\ Sampah\ Organik.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    padding: 80px ;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    text-align: center;
+    font-size: 200px;
+    opacity: 0.12;
+}
+
+/* BUTTON */
+.btn-primary {
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #000000;
+}
+
+.btn-outline {
+    border: 2px solid #c8e6c9;
+    padding: 12px 30px;
+    border-radius: 25px;
+    color: #c8e6c9;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-outline:hover {
+    background: #c8e6c9;
+    color: #1b5e20;
+}
+
+.btn-light {
+    background-color: #fff;
+    color: #2e7d32;
+}
+
+/* FEATURES */
+.features {
+    padding: 70px 0;
+    background: #ffffff;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 50px;
+    font-size: 26px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-item {
+    background: #f1fff3;
+    padding: 30px;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.feature-item:hover {
+    transform: translateY(-8px);
+}
+
+.feature-item i {
+    font-size: 40px;
+    color: #388e3c;
+    margin-bottom: 15px;
+}
+
+.feature-item h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.feature-item p {
+    font-size: 14px;
+    color: #5f7f5f;
+}
+
+/* CTA */
+.cta {
+    background: #ffffff;
+    color: #000000;
+    text-align: center;
+    padding: 50px 20px #fff;
+}
+
+.cta h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    font-size: 14px;
+    margin-bottom: 25px;
+    color: #000000;
+}
+
+.footer {
+    background: #181818;
+    color: #ffffff;
+    padding: 60px 20px 20px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.footer-brand img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 5px;
+    margin-bottom: 12px;
+}
+
+.footer-brand h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ffffff;
+}
+
+/* SECTION */
+.footer-section h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section li {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.footer-section a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* BOTTOM */
+.footer-bottom {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid rgb(255, 255, 255);
+}
